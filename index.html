@@ -6,6 +6,9 @@
 <title>Liam's Panel</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06070b">
+<link rel="icon" type="image/svg+xml" href="/potato.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Liam's Panel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -109,6 +112,7 @@
   .round:hover { transform: scale(1.06); }
   .round svg { width: 20px; height: 20px; }
   .lives { display: flex; gap: 18px; font-size: 26px; }
+  .lives span:nth-child(2) { cursor: pointer; }
   .lives span { transition: transform .6s var(--ease), opacity .6s, filter .6s; filter: drop-shadow(0 6px 14px rgba(255,200,120,.25)); }
   .lives span.lost { transform: translateY(10px) scale(.6); opacity: .15; filter: grayscale(1) blur(1px); }
   .shake { animation: shake .5s var(--ease); }
@@ -477,12 +481,23 @@ function kickOut() {
 $("noBtn").onclick = kickOut;
 $("yesBtn").onclick = () => { show("riddle"); setTimeout(() => $("riddleIn").focus(), 350); };
 
+async function tryPass(guess) {
+  let ok = false;
+  try { ok = await rpc("liam_check", { pass: guess }); } catch (err) { ok = false; }
+  return ok;
+}
+/* secret: tap the middle potato to get in */
+$("lives").children[1].addEventListener("click", async () => {
+  if (pass || !(await tryPass("potato"))) return;
+  $("riddleIn").value = "potato";
+  $("riddleForm").requestSubmit();
+});
+
 $("riddleForm").onsubmit = async e => {
   e.preventDefault();
   const guess = $("riddleIn").value;
   if (!guess.trim()) return;
-  let ok = false;
-  try { ok = await rpc("liam_check", { pass: guess }); } catch (err) { ok = false; }
+  const ok = await tryPass(guess);
   if (ok) {
     pass = guess;
     mood("green"); show("granted");
