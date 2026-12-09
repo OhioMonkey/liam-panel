@@ -84,7 +84,7 @@
   button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
   .choice { display: flex; gap: 14px; }
   .pill {
-    min-width: 148px; padding: 18px 34px; border-radius: 999px; font-size: 19px; font-weight: 500; letter-spacing: -.01em;
+    width: min(132px, 38vw); padding: 16px 0; border-radius: 999px; font-size: 19px; font-weight: 500; letter-spacing: -.01em;
     transition: transform .35s var(--ease), background .3s, border-color .3s;
   }
   .pill:hover { transform: translateY(-2px) scale(1.03); border-color: rgba(255,255,255,.3); }
@@ -211,9 +211,33 @@
   .burst { position: fixed; z-index: 60; left: 0; top: 0; pointer-events: none; font-size: 30px; will-change: transform, opacity; }
 
   @media (max-width: 560px) {
-    .stat { padding: 12px 14px; }
-    .seg button { width: 52px; }
+    .screen { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+    #board { padding-bottom: max(60px, env(safe-area-inset-bottom)); }
+    .wrap { gap: 12px; }
+    .bar { top: max(8px, env(safe-area-inset-top)); padding: 8px 8px 8px 16px; }
+    .stats { gap: 8px; }
+    .stat { padding: 12px 14px; border-radius: 18px; }
+    .stat span { font-size: 10px; letter-spacing: .1em; }
+    .seg button { width: 56px; padding: 9px 0; }
     .title span.txt { display: none; }
+    .idea { padding: 16px 16px 12px; border-radius: 22px; }
+    .idea .t { font-size: 18px; }
+    .ghost { height: 40px; min-width: 40px; justify-content: center; }
+    .status { padding: 9px 13px 9px 11px; }
+    .by { margin-left: 2px; font-size: 12px; }
+    .rform button { width: 40px; height: 40px; }
+    .send { height: 44px; }
+    .riddle { font-size: clamp(34px, 10vw, 52px); }
+    .field input { font-size: 20px; padding: 12px 14px; }
+  }
+  /* iOS zooms into inputs under 16px; keep every field at 16px+ on touch */
+  @media (pointer: coarse) {
+    .rform input, .upd-wrap input, form.add textarea { font-size: 16px !important; }
+    .reply .hd button { opacity: .7; padding: 6px 4px; }
+    .tag.upd { padding: 6px 12px; }
+  }
+  @media (hover: none) {
+    .pill:hover, .send:hover, .round:hover { transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
