@@ -253,6 +253,10 @@
   .soc span { font: 500 11px JetBrains Mono, monospace; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .play { display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0a0b10; font-weight: 600; text-decoration: none; transition: transform .3s var(--ease); }
   .play:hover { transform: scale(1.02); }
+  .plays { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .play.next { background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03) 45%, rgba(255,255,255,.05)); color: var(--text); }
+  .play.next i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  @media (max-width: 400px) { .plays { grid-template-columns: 1fr; } }
   .play svg { width: 18px; height: 18px; }
 
   .burst { position: fixed; z-index: 60; left: 0; top: 0; pointer-events: none; font-size: 30px; will-change: transform, opacity; }
@@ -412,7 +416,10 @@
           <b>TikTok</b><span>@playneonvortex</span>
         </a>
       </div>
-      <a class="play" href="https://www.playneonvortex.com" target="_blank" rel="noopener">Play Neon Vortex <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <div class="plays">
+        <a class="play" href="https://www.playneonvortex.com" target="_blank" rel="noopener">Play live game <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="play next glass" href="https://neon-vortex-git-update-13-deskside.vercel.app/" target="_blank" rel="noopener"><i></i>Next update · 1.3 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
