@@ -208,6 +208,48 @@
 
   .empty { text-align: center; padding: 56px 0; color: var(--faint); font-size: 42px; }
 
+  .view { display: none; gap: 16px; }
+  .view.on { display: grid; animation: rise .5s var(--ease) both; }
+  .add-foot .seg button { width: 54px; padding: 8px 0; }
+
+  .game { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-radius: 26px; padding: 22px 22px 20px; }
+  .game-name { margin: 6px 0 0; font-weight: 300; letter-spacing: -.04em; font-size: clamp(32px, 8vw, 48px); line-height: 1; }
+  .online { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(138,245,207,.08); border: 1px solid rgba(138,245,207,.22); color: var(--mint); font-size: 14px; white-space: nowrap; }
+  .online b { font-weight: 600; }
+  .online i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi { border-radius: 20px; padding: 16px 16px 14px; }
+  .kpi b { display: block; font-weight: 300; font-size: clamp(26px, 6.5vw, 38px); letter-spacing: -.04em; line-height: 1.1; }
+  .kpi span { font: 500 10.5px JetBrains Mono, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .panel { border-radius: 24px; padding: 18px 18px 16px; }
+  .panel-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font: 500 11px JetBrains Mono, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .chart { display: flex; align-items: flex-end; gap: 5px; height: 120px; }
+  .chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; min-width: 0; }
+  .chart .b { width: 100%; border-radius: 6px 6px 3px 3px; min-height: 3px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(142,197,255,.25)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); transform-origin: bottom; animation: grow .8s var(--ease) both; animation-delay: calc(var(--i) * 30ms); position: relative; }
+  .chart .col.today .b { background: linear-gradient(180deg, var(--mint), rgba(138,245,207,.25)); box-shadow: 0 0 16px rgba(138,245,207,.4); }
+  .chart .b::after { content: attr(data-n); position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font: 500 10px JetBrains Mono, monospace; color: var(--soft); opacity: 0; transition: opacity .2s; }
+  .chart .col:hover .b::after, .chart .col.today .b::after { opacity: 1; }
+  .chart .d { font: 500 9px JetBrains Mono, monospace; color: var(--faint); }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .leaders { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .leaders li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; }
+  .leaders li:first-child { background: rgba(255,213,154,.07); border: 1px solid rgba(255,213,154,.16); }
+  .leaders .rk { width: 22px; font: 500 12px JetBrains Mono, monospace; color: var(--faint); }
+  .leaders li:first-child .rk { color: var(--amber); }
+  .leaders .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .leaders .sc { font: 500 13px JetBrains Mono, monospace; color: var(--soft); }
+  .leaders .wv { font: 500 11px JetBrains Mono, monospace; color: var(--faint); width: 58px; text-align: right; }
+  .socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .soc { display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: 22px; color: var(--text); text-decoration: none; transition: transform .35s var(--ease), border-color .3s; }
+  .soc:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.28); }
+  .soc svg { width: 26px; height: 26px; color: var(--c); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 50%, transparent)); margin-bottom: 10px; }
+  .soc b { font-weight: 500; font-size: 16px; }
+  .soc span { font: 500 11px JetBrains Mono, monospace; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .play { display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0a0b10; font-weight: 600; text-decoration: none; transition: transform .3s var(--ease); }
+  .play:hover { transform: scale(1.02); }
+  .play svg { width: 18px; height: 18px; }
+
   .burst { position: fixed; z-index: 60; left: 0; top: 0; pointer-events: none; font-size: 30px; will-change: transform, opacity; }
 
   @media (max-width: 560px) {
@@ -282,10 +324,10 @@
     <div class="bar glass">
       <div class="title"><span class="dots"><i></i><i></i></span><span class="txt">Liam &amp; Matt</span></div>
       <div class="bar-r">
-        <div class="seg" id="who">
+        <div class="seg tabs" id="tabs">
           <div class="thumb"></div>
-          <button type="button" data-who="Liam" class="sel">Liam</button>
-          <button type="button" data-who="Matt">Matt</button>
+          <button type="button" data-tab="ideas" class="sel">Ideas</button>
+          <button type="button" data-tab="stats">Stats</button>
         </div>
         <button class="icon" id="lockBtn" title="Lock" aria-label="Lock">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
@@ -293,6 +335,7 @@
       </div>
     </div>
 
+    <div class="view on" id="ideasView">
     <div class="stats">
       <div class="stat glass s-new"><b id="cNew">0</b><span>New</span></div>
       <div class="stat glass s-working"><b id="cWorking">0</b><span>Working</span></div>
@@ -303,6 +346,11 @@
       <input class="t-in" id="ideaTitle" maxlength="200" placeholder="New idea" required>
       <textarea id="ideaDetails" maxlength="4000" placeholder="Details" rows="1"></textarea>
       <div class="add-foot">
+        <div class="seg" id="who">
+          <div class="thumb"></div>
+          <button type="button" data-who="Liam" class="sel">Liam</button>
+          <button type="button" data-who="Matt">Matt</button>
+        </div>
         <label class="upd-wrap">↗<input id="ideaUpdate" maxlength="60" placeholder="update" list="updList"></label>
         <datalist id="updList"></datalist>
         <button class="send" type="submit">Post</button>
@@ -311,6 +359,56 @@
 
     <div class="filters" id="filters"></div>
     <div class="list" id="list"></div>
+    </div>
+
+    <div class="view" id="statsView">
+      <div class="game glass">
+        <div>
+          <div class="eyebrow">Live</div>
+          <h2 class="game-name">Neon Vortex</h2>
+        </div>
+        <div class="online"><i></i><b id="sOnline">–</b> online</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi glass"><b id="sPlayers">–</b><span>Players</span></div>
+        <div class="kpi glass"><b id="sAccounts">–</b><span>Accounts</span></div>
+        <div class="kpi glass"><b id="sActive">–</b><span>Active 7d</span></div>
+        <div class="kpi glass"><b id="sRunsToday">–</b><span>Runs 24h</span></div>
+        <div class="kpi glass"><b id="sKills">–</b><span>Kills</span></div>
+        <div class="kpi glass"><b id="sTopWave">–</b><span>Top wave</span></div>
+      </div>
+
+      <div class="panel glass">
+        <div class="panel-h"><span>Runs · 14 days</span><span id="sRunsTotal"></span></div>
+        <div class="chart" id="chart"></div>
+      </div>
+
+      <div class="panel glass">
+        <div class="panel-h"><span>Leaderboard</span><span id="sLast"></span></div>
+        <ol class="leaders" id="leaders"></ol>
+      </div>
+
+      <div class="socials">
+        <a class="soc glass" href="https://discord.gg/CWECU53b6m" target="_blank" rel="noopener" style="--c:#8c9eff">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.3 15.3 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.5zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>
+          <b>Discord</b><span id="sDiscord">Join</span>
+        </a>
+        <a class="soc glass" href="https://www.youtube.com/channel/UCQmdqY9PO8Zxf45R8WjrSIg" target="_blank" rel="noopener" style="--c:#ff7a7a">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+          <b>YouTube</b><span>Watch</span>
+        </a>
+        <a class="soc glass" href="https://www.instagram.com/playneonvortex" target="_blank" rel="noopener" style="--c:#ff9ad5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <b>Instagram</b><span>@playneonvortex</span>
+        </a>
+        <a class="soc glass" href="https://www.tiktok.com/@playneonvortex" target="_blank" rel="noopener" style="--c:#7ff3ff">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a3 3 0 1 1-3-3c.3 0 .6 0 .9.1V9a6.5 6.5 0 1 0 5.5 6.4V8.6A8 8 0 0 0 21 10V6.6a4.6 4.6 0 0 1-4.4-4.6z"/></svg>
+          <b>TikTok</b><span>@playneonvortex</span>
+        </a>
+      </div>
+      <a class="play" href="https://www.playneonvortex.com" target="_blank" rel="noopener">Play Neon Vortex <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -548,6 +646,59 @@ $("addForm").onsubmit = async e => {
   $("ideaTitle").value = ""; $("ideaDetails").value = "";
   load(true);
 };
+
+/* ================= stats ================= */
+let tab = "ideas";
+$("tabs").onclick = e => {
+  const b = e.target.closest("button[data-tab]"); if (!b) return;
+  tab = b.dataset.tab;
+  $("tabs").classList.toggle("r", tab === "stats");
+  $("tabs").querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b));
+  $("ideasView").classList.toggle("on", tab === "ideas");
+  $("statsView").classList.toggle("on", tab === "stats");
+  scrollTo({ top: 0, behavior: "smooth" });
+  if (tab === "stats") loadStats(true);
+};
+
+function compact(n) {
+  n = Number(n) || 0;
+  if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B";
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+  return n.toLocaleString();
+}
+function setNum(id, v) { const el = $(id); const t = compact(v); if (el.textContent !== t) el.textContent = t; }
+
+let statsSig = "";
+async function loadStats(force) {
+  let s;
+  try { s = await rpc("liam_game_stats", { pass }); } catch (err) { return; }
+  const sig = JSON.stringify(s);
+  if (sig === statsSig && !force) return;
+  const firstChart = statsSig === "" || force;
+  statsSig = sig;
+  $("sOnline").textContent = s.online_now;
+  setNum("sPlayers", s.players); setNum("sAccounts", s.accounts); setNum("sActive", s.active_7d);
+  setNum("sRunsToday", s.runs_24h); setNum("sKills", s.kills_total); setNum("sTopWave", s.top_wave);
+  $("sRunsTotal").textContent = compact(s.runs_total) + " total";
+  $("sLast").textContent = s.last_run_at ? "last run " + ago(s.last_run_at) : "";
+  $("sDiscord").textContent = s.discord_links ? `${s.discord_links} linked` : "Join";
+  const days = s.runs_by_day || [], max = Math.max(1, ...days.map(d => d.n));
+  if (firstChart) {
+    $("chart").innerHTML = days.map((d, i) => {
+      const dt = new Date(d.day + "T12:00:00");
+      return `<div class="col ${i === days.length - 1 ? "today" : ""}"><div class="b" data-n="${d.n}" style="--i:${i};height:${Math.max(2, d.n / max * 100)}%"></div><span class="d">${i % 2 === days.length % 2 || i === days.length - 1 ? dt.getDate() : ""}</span></div>`;
+    }).join("");
+  } else {
+    $("chart").querySelectorAll(".b").forEach((b, i) => { if (days[i]) { b.dataset.n = days[i].n; b.style.height = Math.max(2, days[i].n / max * 100) + "%"; } });
+  }
+  $("leaders").innerHTML = (s.leaders || []).map((l, i) =>
+    `<li><span class="rk">${i === 0 ? "🥔" : String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(l.name || "—")}</span><span class="sc">${compact(l.score)}</span><span class="wv">wave ${l.wave}</span></li>`).join("");
+}
+
+setInterval(() => {
+  if (pass && tab === "stats" && $("board").classList.contains("on") && !document.hidden) loadStats();
+}, 30000);
 
 setInterval(() => {
   if (!pass || !$("board").classList.contains("on") || document.hidden) return;
